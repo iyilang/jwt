@@ -12,7 +12,7 @@ Errors are values (SPEC.md III.1): `encode` answers the token or an
 
 ## Requirements
 
-iyi 0.18.0 or later.
+iyi 0.22.0 or later.
 
 ## Installation
 
