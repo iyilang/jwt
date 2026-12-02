@@ -1,0 +1,15 @@
+module app
+
+import jwt
+import jwt/jwt/algorithms::{Algorithm}
+import jwt/jwt/errors::{EncodeError, Failure}
+
+def run : Nil | EncodeError | Failure
+  token = Jwt.encode({"foo" => "bar"}, "SecretKey", Algorithm::HS256)!
+  decoded = Jwt.decode(token, "SecretKey", Algorithm::HS256)!
+  assert_eq "bar", decoded.payload["foo"].as_s
+  nil
+end
+
+run.or_panic
+puts "JWT consumer passed"
