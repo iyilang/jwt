@@ -3,12 +3,13 @@
 module examples/basic
 
 import std/json::{Any}
+import std/rsa::{RsaError}
 import std/time::{Time}
 import jwt
 import jwt/algorithms::{Algorithm}
-import jwt/errors::{ExpiredSignatureError, Failure, VerificationError}
+import jwt/errors::{EncodeError, ExpiredSignatureError, Failure, VerificationError}
 
-def run : Nil | Failure
+def run : Nil | EncodeError | Failure
   claims = {"sub" => Any.new("42"), "aud" => Any.new("api"), "exp" => Any.new(Time.utc.to_unix + 60)}
   token = Jwt.encode(claims, "SecretKey", Algorithm::HS256, {"kid" => "2026-10"})!
   puts token
@@ -32,6 +33,7 @@ def run : Nil | Failure
 end
 
 case result = run
-in Nil     then puts "done"
-in Failure then puts "failed: #{result.message}"
+in Nil      then puts "done"
+in Failure  then puts "failed: #{result.message}"
+in RsaError then puts "failed: #{result.message}"
 end
