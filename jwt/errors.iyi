@@ -3,6 +3,8 @@
 # `Error`, and the aliases that group them as its hierarchy did.
 module jwt/errors
 
+import std/rsa::{RsaError}
+
 # The token is not a JWT: not three segments, a segment that is not
 # unpadded base64url, a header or a payload that is not a JSON object, a
 # registered claim of the wrong type, or a `crit` header naming extensions
@@ -193,8 +195,9 @@ end
 pub alias ValidationError = ExpiredSignatureError | ImmatureSignatureError | InvalidAudienceError |
                             InvalidIssuerError | InvalidSubjectError | InvalidTypeError
 
-# What `encode` can fail with.
-pub alias EncodeError = InvalidKeyError | UnsupportedAlgorithmError
+# What `encode` can fail with. A signature std/rsa refuses comes back as its
+# own RsaError, and `sign` returns it as it is.
+pub alias EncodeError = InvalidKeyError | UnsupportedAlgorithmError | RsaError
 
 # What `decode` can fail with.
 pub alias Failure = DecodeError | VerificationError | InvalidKeyError | UnsupportedAlgorithmError | ValidationError
