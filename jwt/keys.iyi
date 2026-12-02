@@ -1,6 +1,7 @@
 # The keys a token is signed and verified with, read from the text
 # crystal-community/jwt takes them as: PEM for RSA and ECDSA, hex or PEM for
 # Ed25519. Each reader answers the key or why the text is not one.
+@[Unsafe("hex32 reads a key's hex digits from a String through a raw pointer (to_unsafe), with the length checked by hand")]
 module jwt/keys
 
 import std/asn1::{Asn1Error, Der, DerValue}
