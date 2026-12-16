@@ -4,6 +4,12 @@ on:
   push:
     branches: [master]
   pull_request:
+  schedule:
+    - cron: '17 4 * * *'
+
+permissions:
+  contents: read
+  id-token: write # Attests stoop's cache; no cloud trust for this repository was found.
 
 jobs:
   test:
@@ -11,6 +17,7 @@ jobs:
     env:
       # The oldest iyi this release supports (README, Requirements).
       IYI_VERSION: 0.18.0
+      STOOP_FULL: ${{ github.event_name == 'schedule' && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -21,10 +28,17 @@ jobs:
 
       - run: iyi version
 
+      - uses: jwaldrip/stoop@v0
+        with:
+          scope: jwt
+
       - name: Test
+        shell: stoop sh {0}
         run: iyi test .
 
       - name: Build the examples
+        # The loop retains the existing example build set.
+        shell: stoop sh {0}
         run: |
           for program in examples/*.iyi; do
             echo "building $program"
@@ -32,4 +46,5 @@ jobs:
           done
 
       - name: Check formatting
+        shell: stoop sh {0}
         run: iyi fmt --check jwt.iyi jwt_test.iyi jwt examples
