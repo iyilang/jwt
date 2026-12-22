@@ -1,5 +1,6 @@
 # Base64url without padding, the encoding of every JWS segment (RFC 7515
 # §2, RFC 4648 §5).
+@[Unsafe("indexes String bytes through raw pointers (to_unsafe) and fills String.new buffers, with no bounds check on either")]
 module jwt/base64url
 
 import std/base64::{Base64}

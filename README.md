@@ -12,7 +12,7 @@ Errors are values (SPEC.md III.1): `encode` answers the token or an
 
 ## Requirements
 
-iyi 0.18.0 or later.
+iyi 0.22.0 or later.
 
 ## Installation
 
@@ -31,9 +31,9 @@ module app
 
 import jwt
 import jwt/jwt/algorithms::{Algorithm}
-import jwt/jwt/errors::{Failure}
+import jwt/jwt/errors::{EncodeError, Failure}
 
-def run : Nil | Failure
+def run : Nil | EncodeError | Failure
   token = Jwt.encode({"foo" => "bar"}, "SecretKey", Algorithm::HS256)!
   # => "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJmb28iOiJiYXIifQ.Y3shN5Wh..."
 
@@ -86,6 +86,7 @@ end
 | `VerificationError` | the signature is not the key's; the header names another algorithm than the one asked for; the key block answered nil |
 | `InvalidKeyError` | the key is not one the algorithm takes |
 | `UnsupportedAlgorithmError` | signing with ES384 or ES512 |
+| `RsaError` | an RSA signature fails its public-key self-check |
 | `ExpiredSignatureError` | `exp` is now or past |
 | `ImmatureSignatureError` | `nbf` is still to come |
 | `InvalidAudienceError` | `aud` asked for, and missing or another |
@@ -93,8 +94,8 @@ end
 | `InvalidSubjectError` | `sub` asked for, and missing or another |
 | `InvalidTypeError` | `typ` asked for, and the header's is missing or another |
 
-`ValidationError` is the last six, `EncodeError` what `encode` answers, and
-`Failure` all of them; each is in `jwt/jwt/errors`.
+`ValidationError` is the last six. `EncodeError` is what `encode` can return;
+`Failure` is what `decode` can return. Both aliases are in `jwt/jwt/errors`.
 
 ## Algorithms
 
